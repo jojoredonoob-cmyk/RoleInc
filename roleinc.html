@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquivos Confidencial — Role INC</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #111315;
+    color: #d8d8d8;
+    font-family: Georgia, serif;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    border-bottom: 1px solid #454545;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 27px;
+    letter-spacing: 3px;
+    color: #e4e4e4;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #888;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+}
+
+.index, .document {
+    background: #1b1e21;
+    border: 1px solid #383c40;
+    padding: 20px;
+}
+
+.index h2 {
+    font-size: 15px;
+    color: #aaa;
+    letter-spacing: 2px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 7px;
+    background: #24282c;
+    border: 1px solid #383c40;
+    color: #aaa;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #33383d;
+    color: white;
+}
+
+.option.active {
+    background: #3a4148;
+    border-color: #777;
+    color: white;
+}
+
+.document {
+    min-height: 400px;
+}
+
+.document .number {
+    color: #777;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.document h2 {
+    color: #e5e5e5;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.document .description {
+    color: #999;
+    font-size: 13px;
+    border-bottom: 1px solid #383c40;
+    padding-bottom: 15px;
+}
+
+.document .content {
+    color: #c4c4c4;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-line;
+    margin-top: 20px;
+}
+
+.status {
+    margin-top: 25px;
+    padding-top: 12px;
+    border-top: 1px solid #383c40;
+    color: #777;
+    font-size: 12px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.navigation button {
+    background: #292e33;
+    border: 1px solid #454b51;
+    color: #ccc;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.navigation button:hover {
+    background: #414950;
+    color: white;
+}
+
+.navigation button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+footer {
+    margin-top: 30px;
+    border-top: 1px solid #383c40;
+    padding-top: 15px;
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 650px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .index {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .index h2 {
+        width: 100%;
+    }
+
+    .option {
+        width: auto;
+        margin: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>ARQUIVO MUNICIPAL</h1>
+    <p>ROLE INC — REGISTRO DE DOCUMENTOS</p>
+</header>
+
+<div class="layout">
+
+    <aside class="index">
+        <h2>ÍNDICE</h2>
+        <div id="menu"></div>
+    </aside>
+
+    <main>
+
+        <section class="document">
+
+            <div class="number" id="number">
+                DOCUMENTO 001
+            </div>
+
+            <h2 id="title">Bem-vindo ao Arquivo</h2>
+
+            <div class="description" id="description">
+                Selecione um documento no índice.
+            </div>
+
+            <div class="content" id="content">
+                Os registros municipais encontram-se disponíveis
+                para consulta.
+
+                Selecione uma opção ao lado para visualizar
+                seu conteúdo.
+            </div>
+
+            <div class="status" id="status">
+                STATUS: AGUARDANDO CONSULTA
+            </div>
+
+        </section>
+
+        <div class="navigation">
+            <button id="previous" onclick="navigate(-1)">
+                ← Anterior
+            </button>
+
+            <button id="next" onclick="navigate(1)">
+                Próximo →
+            </button>
+        </div>
+
+    </main>
+
+</div>
+
+<footer>
+    ARQUIVO MUNICIPAL DE ROLE INC — ACESSO AOS REGISTROS
+</footer>
+
+</div>
+
+<script>
+
+// ======================================
+// DOCUMENTOS DO SITE
+// ======================================
+
+const documentos = [
+
+    {
+        titulo: "Introdução",
+        descricao: "Apresentação do Arquivo Municipal.",
+        conteudo: `Bem-vindo ao Arquivo Municipal de Role INC.
+
+Este espaço foi desenvolvido para armazenar
+e organizar os registros referentes à cidade.
+
+Selecione outros documentos no índice
+para continuar sua consulta.`,
+        status: "DISPONÍVEL"
+    },
+
+    {
+        titulo: "Registro Municipal",
+        descricao: "Informações gerais sobre a cidade.",
+        conteudo: `ROLE INC
+
+Uma cidade marcada por acontecimentos
+que ainda permanecem registrados em seus arquivos.
+
+Diversos documentos encontram-se disponíveis
+para consulta pública.`,
+        status: "DISPONÍVEL"
+    },
+
+    {
+        titulo: "Documento Restrito",
+        descricao: "Registro de acesso limitado.",
+        conteudo: `Este documento possui informações
+que não estão disponíveis para consulta pública.
+
+A autorização necessária não foi localizada.
+
+Tente novamente posteriormente.`,
+        status: "ACESSO RESTRITO"
+    },
+
+    {
+        titulo: "Registro Desconhecido",
+        descricao: "Documento sem identificação oficial.",
+        conteudo: `...
+
+O registro encontra-se incompleto.
+
+Não existem informações suficientes
+para determinar sua origem.
+
+[ FIM DO DOCUMENTO ]`,
+        status: "INCOMPLETO"
+    }
+
+];
+
+// ======================================
+// FUNCIONAMENTO DO ÍNDICE
+// ======================================
+
+let atual = 0;
+
+const menu = document.getElementById("menu");
+
+function criarMenu() {
+
+    menu.innerHTML = "";
+
+    documentos.forEach((documento, index) => {
+
+        const botao = document.createElement("button");
+
+        botao.className = "option";
+
+        botao.textContent =
+            String(index + 1).padStart(3, "0") +
+            " — " + documento.titulo;
+
+        botao.onclick = () => abrirDocumento(index);
+
+        menu.appendChild(botao);
+
+    });
+
+}
+
+// ======================================
+// ABRIR DOCUMENTO
+// ======================================
+
+function abrirDocumento(index) {
+
+    atual = index;
+
+    const documento = documentos[index];
+
+    document.getElementById("number").textContent =
+        "DOCUMENTO " + String(index + 1).padStart(3, "0");
+
+    document.getElementById("title").textContent =
+        documento.titulo;
+
+    document.getElementById("description").textContent =
+        documento.descricao;
+
+    document.getElementById("content").textContent =
+        documento.conteudo;
+
+    document.getElementById("status").textContent =
+        "STATUS: " + documento.status;
+
+    atualizarMenu();
+
+    document.getElementById("previous").disabled =
+        atual === 0;
+
+    document.getElementById("next").disabled =
+        atual === documentos.length - 1;
+
+}
+
+// ======================================
+// ATUALIZAR ÍNDICE
+// ======================================
+
+function atualizarMenu() {
+
+    const botoes = menu.querySelectorAll(".option");
+
+    botoes.forEach((botao, index) => {
+
+        botao.classList.toggle(
+            "active",
+            index === atual
+        );
+
+    });
+
+}
+
+// ======================================
+// NAVEGAÇÃO
+// ======================================
+
+function navigate(direcao) {
+
+    const proximo = atual + direcao;
+
+    if (
+        proximo >= 0 &&
+        proximo < documentos.length
+    ) {
+
+        abrirDocumento(proximo);
+
+    }
+
+}
+
+// ======================================
+// INICIALIZAÇÃO
+// ======================================
+
+criarMenu();
+abrirDocumento(0);
+
+</script>
+
+</body>
+</html>
